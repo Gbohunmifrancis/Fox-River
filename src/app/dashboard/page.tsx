@@ -150,7 +150,8 @@ export default function DashboardPage() {
     return (
       <div className="flex min-h-screen bg-gray-900">
         <Sidebar currentPage="dashboard" />
-        <div className="flex-1 flex items-center justify-center">
+        {/* Responsive: No margin on mobile, sidebar margin on desktop */}
+        <div className="flex-1 flex items-center justify-center lg:ml-64">
           <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-orange-500"></div>
         </div>
       </div>
@@ -161,41 +162,47 @@ export default function DashboardPage() {
     <div className="flex min-h-screen bg-gray-900">
       <Sidebar currentPage="dashboard" />
       
-      <div className="flex-1 lg:ml-0 p-8">
-        {/* Header */}
-        <div className="mb-8">
+      {/* Responsive Layout: 
+          - Mobile: Full width (sidebar overlays)
+          - Desktop: Account for sidebar with ml-64 */}
+      <div className="flex-1 p-4 lg:p-8 lg:ml-64 min-h-screen">
+        {/* Header with responsive padding */}
+        <div className="mb-6 lg:mb-8 pt-16 lg:pt-0">
           <div className="opacity-100">
-            <h1 className="text-3xl font-bold text-white mb-2">
+            <h1 className="text-2xl lg:text-3xl font-bold text-white mb-2">
               Welcome back, {user?.name}
             </h1>
-            <p className="text-gray-400">
+            <p className="text-gray-400 text-sm lg:text-base">
               Fox River Penitentiary Management Dashboard
             </p>
           </div>
         </div>
 
-        {/* Stats Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        {/* Responsive Stats Grid */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 lg:gap-6 mb-6 lg:mb-8">
           {statCards.map((card, index) => (
             <div
               key={card.title}
-              className={`p-6 rounded-lg border ${card.bg} ${card.border} bg-opacity-20`}
+              className={`p-4 lg:p-6 rounded-lg border ${card.bg} ${card.border} bg-opacity-20`}
             >
-              <div className="flex items-center justify-between">
-                <div>
-                  <p className="text-gray-400 text-sm mb-1">{card.title}</p>
-                  <p className="text-3xl font-bold text-white">{card.value}</p>
+              <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between">
+                <div className="mb-2 lg:mb-0">
+                  <p className="text-gray-400 text-xs lg:text-sm mb-1">{card.title}</p>
+                  <p className="text-xl lg:text-3xl font-bold text-white">{card.value}</p>
                 </div>
-                {card.icon}
+                <div className="self-end lg:self-auto">
+                  {card.icon}
+                </div>
               </div>
             </div>
           ))}
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        {/* Responsive Content Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
           {/* Recent Inmates */}
-          <div className="bg-gray-800 rounded-lg p-6 border border-gray-600">
-            <h2 className="text-xl font-bold text-white mb-4 flex items-center">
+          <div className="bg-gray-800 rounded-lg p-4 lg:p-6 border border-gray-600">
+            <h2 className="text-lg lg:text-xl font-bold text-white mb-4 flex items-center">
               <Users className="w-5 h-5 mr-2 text-orange-500" />
               Recent Inmates
             </h2>
@@ -207,11 +214,11 @@ export default function DashboardPage() {
                     key={inmate.id}
                     className="flex items-center justify-between p-3 bg-gray-900 rounded-md"
                   >
-                    <div>
-                      <p className="text-white font-medium">{inmate.name}</p>
+                    <div className="min-w-0 flex-1">
+                      <p className="text-white font-medium truncate">{inmate.name}</p>
                       <p className="text-gray-400 text-sm">{inmate.cellBlock}</p>
                     </div>
-                    <p className="text-gray-400 text-sm">
+                    <p className="text-gray-400 text-xs lg:text-sm ml-2 flex-shrink-0">
                       {new Date(inmate.createdAt).toLocaleDateString()}
                     </p>
                   </div>
@@ -223,36 +230,38 @@ export default function DashboardPage() {
           </div>
 
           {/* Quick Actions */}
-          <div className="bg-gray-800 rounded-lg p-6 border border-gray-600">
-            <h2 className="text-xl font-bold text-white mb-4 flex items-center">
+          <div className="bg-gray-800 rounded-lg p-4 lg:p-6 border border-gray-600">
+            <h2 className="text-lg lg:text-xl font-bold text-white mb-4 flex items-center">
               <Calendar className="w-5 h-5 mr-2 text-orange-500" />
               Quick Actions
             </h2>
             
             <div className="space-y-3">
-              <button className="w-full p-4 bg-orange-500 hover:bg-orange-600 text-white rounded-md transition-colors flex items-center justify-center">
-                <Users className="w-5 h-5 mr-2" />
+              <button className="w-full p-3 lg:p-4 bg-orange-500 hover:bg-orange-600 text-white rounded-md transition-colors flex items-center justify-center text-sm lg:text-base">
+                <Users className="w-4 lg:w-5 h-4 lg:h-5 mr-2" />
                 Add New Inmate
               </button>
               
-              <button className="w-full p-4 bg-gray-600 hover:bg-gray-700 text-white rounded-md transition-colors flex items-center justify-center">
-                <Calendar className="w-5 h-5 mr-2" />
+              <button className="w-full p-3 lg:p-4 bg-gray-600 hover:bg-gray-700 text-white rounded-md transition-colors flex items-center justify-center text-sm lg:text-base">
+                <Calendar className="w-4 lg:w-5 h-4 lg:h-5 mr-2" />
                 Generate Report
               </button>
               
-              <button className="w-full p-4 bg-blue-600 hover:bg-blue-700 text-white rounded-md transition-colors flex items-center justify-center">
-                <AlertTriangle className="w-5 h-5 mr-2" />
+              <button className="w-full p-3 lg:p-4 bg-blue-600 hover:bg-blue-700 text-white rounded-md transition-colors flex items-center justify-center text-sm lg:text-base">
+                <AlertTriangle className="w-4 lg:w-5 h-4 lg:h-5 mr-2" />
                 System Alerts
               </button>
             </div>
           </div>
         </div>
 
-        {/* System Status */}
-        <div className="mt-8 bg-yellow-900 bg-opacity-20 border border-yellow-500 rounded-lg p-4">
+        {/* System Status - Responsive */}
+        <div className="mt-6 lg:mt-8 bg-yellow-900 bg-opacity-20 border border-yellow-500 rounded-lg p-4">
           <div className="flex items-center">
-            <div className="w-3 h-3 bg-yellow-400 rounded-full mr-3 animate-pulse"></div>
-            <p className="text-yellow-200">System Status: Running with mock data (Backend temporarily suspended)</p>
+            <div className="w-3 h-3 bg-yellow-400 rounded-full mr-3 animate-pulse flex-shrink-0"></div>
+            <p className="text-yellow-200 text-sm lg:text-base">
+              System Status: Running with mock data (Backend temporarily suspended)
+            </p>
           </div>
         </div>
       </div>
